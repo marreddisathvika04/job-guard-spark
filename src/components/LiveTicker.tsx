@@ -1,43 +1,48 @@
-import { useState, useEffect } from 'react'
-import { AlertCircle, Shield, TrendingUp } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
+import { AlertTriangle, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const alerts = [
-  '🚨 New scam pattern detected: Fake "remote" jobs promising $200/hr',
-  '📈 Fraud volume up 15% this week - crypto payment requests surging',
-  '⚠️ Watch for urgency language: "Apply now before spots fill!"',
-  '🛡️ Verified companies: Google, Microsoft listings are clean',
-  '🔥 Top scam category: Remote work with no interview process',
-  '📊 Live dataset update: Analyzed 5,247 job postings today',
-]
+  "🚨 5 suspicious postings detected in Tech sector - 40% increase from last week",
+  "📊 Crypto payment schemes trending +35% in remote jobs",
+  "⚠️ Personal email domains used in 62% of high-risk listings",
+  "🔴 Guaranteed income claims show 500% spike this month",
+  "💬 Community reported reshipping scams in 12 new postings",
+  "📈 Wire transfer requests up 28% - major red flag",
+  "⛔ Urgency language detected in 89% of flagged postings",
+];
 
-export function LiveTicker() {
-  const [currentAlert, setCurrentAlert] = useState<number>(0)
+const LiveTicker = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentAlert((prev: number) => (prev + 1) % alerts.length)
-    }, 5000) // Cycle every 5 seconds
-
-    return () => clearInterval(interval)
-  }, [])
+      setCurrentIndex((prev) => (prev + 1) % alerts.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <Card className="ticker w-full border-0 shadow-lg">
-      <CardContent className="p-4 flex items-center gap-3 overflow-hidden">
-        <div className="flex-shrink-0 p-2 bg-red-500/20 rounded-full">
-          <AlertCircle className="h-6 w-6 text-red-400 animate-pulse" />
-        </div>
-        <div className="flex-1 min-w-0">
-<div className="text-lg font-semibold text-white/90 animate-marquee whitespace-nowrap">
-            {alerts[currentAlert]}
+    <div className="w-full bg-gradient-to-r from-destructive/10 to-warning/10 border border-destructive/20 rounded-lg p-4 overflow-hidden">
+      <div className="flex items-center gap-3">
+        <AlertTriangle className="w-5 h-5 text-destructive shrink-0 animate-pulse" />
+        <div className="overflow-hidden">
+          <div className="flex transition-all duration-700 ease-out">
+            <p className="text-sm font-medium text-foreground whitespace-nowrap">{alerts[currentIndex]}</p>
           </div>
         </div>
-        <div className="flex-shrink-0 opacity-75">
-          <TrendingUp className="h-5 w-5 text-blue-300" />
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
+      </div>
+      <div className="flex gap-1 mt-2 justify-end">
+        {alerts.map((_, i) => (
+          <div
+            key={i}
+            className={`h-1 w-1 rounded-full transition-all ${
+              i === currentIndex ? "bg-destructive w-3" : "bg-destructive/30"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
 
+export default LiveTicker;

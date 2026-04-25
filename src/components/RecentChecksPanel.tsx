@@ -1,71 +1,94 @@
-import { useState, useEffect } from 'react'
-import { Badge } from '@/components/ui/badge'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { History } from 'lucide-react'
+import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 
-interface Check {
-  id: string
-  title: string
-  riskScore: number
-  date: string
-  status: 'low' | 'medium' | 'high'
+interface RecentCheck {
+  id: number;
+  title: string;
+  company: string;
+  score: number;
+  label: "Safe" | "Suspicious" | "High Risk";
+  timestamp: string;
 }
 
-export function RecentChecksPanel() {
-  const [recentChecks, setRecentChecks] = useState<Check[]>([])
+const recentChecks: RecentCheck[] = [
+  {
+    id: 1,
+    title: "Senior Developer",
+    company: "TechCorp Inc",
+    score: 12,
+    label: "Safe",
+    timestamp: "2 hours ago",
+  },
+  {
+    id: 2,
+    title: "Work From Home - Easy Money",
+    company: "Unknown",
+    score: 78,
+    label: "High Risk",
+    timestamp: "4 hours ago",
+  },
+  {
+    id: 3,
+    title: "Customer Service Rep",
+    company: "Global Services",
+    score: 35,
+    label: "Suspicious",
+    timestamp: "6 hours ago",
+  },
+  {
+    id: 4,
+    title: "Data Analyst",
+    company: "Analytics Pro",
+    score: 18,
+    label: "Safe",
+    timestamp: "8 hours ago",
+  },
+  {
+    id: 5,
+    title: "Guaranteed Income - Crypto",
+    company: "CryptoEarn",
+    score: 92,
+    label: "High Risk",
+    timestamp: "12 hours ago",
+  },
+];
 
-  useEffect(() => {
-    // Mock data - in real app, load from localStorage or API
-    const mockChecks: Check[] = [
-      { id: '1', title: 'Software Engineer @ TechCorp', riskScore: 12, date: '2 min ago', status: 'low' },
-      { id: '2', title: 'Marketing Manager @ StartupX', riskScore: 78, date: '5 min ago', status: 'high' },
-      { id: '3', title: 'Data Analyst @ BizSolutions', riskScore: 45, date: '12 min ago', status: 'medium' },
-      { id: '4', title: 'DevOps Engineer @ CloudInc', riskScore: 8, date: '1 hour ago', status: 'low' },
-    ]
-    setRecentChecks(mockChecks)
-  }, [])
+const getIcon = (label: string) => {
+  if (label === "Safe") return <CheckCircle className="w-4 h-4 text-success" />;
+  if (label === "Suspicious") return <AlertTriangle className="w-4 h-4 text-warning" />;
+  return <XCircle className="w-4 h-4 text-destructive" />;
+};
 
-  const getBadgeColor = (status: string) => {
-    switch (status) {
-      case 'low': return 'bg-green-500'
-      case 'medium': return 'bg-yellow-500'
-      case 'high': return 'bg-red-500'
-      default: return 'bg-gray-500'
-    }
-  }
+const getScoreBg = (score: number) => {
+  if (score < 30) return "bg-success/20 text-success";
+  if (score < 60) return "bg-warning/20 text-warning";
+  return "bg-destructive/20 text-destructive";
+};
 
+const RecentChecksPanel = () => {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-semibold">Recent Checks</CardTitle>
-        <History className="h-5 w-5 text-gray-500" />
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[200px]">Job Title</TableHead>
-              <TableHead>Risk Score</TableHead>
-              <TableHead>Time</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {recentChecks.map((check) => (
-              <TableRow key={check.id}>
-                <TableCell className="font-medium">{check.title}</TableCell>
-                <TableCell>{check.riskScore}</TableCell>
-                <TableCell>{check.date}</TableCell>
-                <TableCell>
-                  <Badge className={`${getBadgeColor(check.status)} text-white`}>{check.status.toUpperCase()}</Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
-  )
-}
+    <div className="gradient-card rounded-2xl border border-border/50 p-6">
+      <h3 className="text-lg font-bold mb-4 text-foreground">Recent Checks</h3>
+      <div className="space-y-3 max-h-96 overflow-y-auto">
+        {recentChecks.map((check) => (
+          <div
+            key={check.id}
+            className="flex items-center justify-between p-3 rounded-lg bg-background/30 border border-border/30 hover:border-border/50 transition-all"
+          >
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              {getIcon(check.label)}
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-foreground truncate">{check.title}</p>
+                <p className="text-xs text-muted-foreground">{check.company} • {check.timestamp}</p>
+              </div>
+            </div>
+            <span className={`ml-2 px-2 py-1 rounded text-xs font-semibold whitespace-nowrap ${getScoreBg(check.score)}`}>
+              {check.score}%
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
+export default RecentChecksPanel;

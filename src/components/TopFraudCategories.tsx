@@ -1,42 +1,52 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from '@/components/ui/chart'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { AlertOctagon } from 'lucide-react'
+import { PieChart, Pie, Cell, Legend, Tooltip, ResponsiveContainer } from "recharts";
 
 const data = [
-  { name: 'Remote Scams', value: 40, color: '#ef4444' },
-  { name: 'Fake Companies', value: 25, color: '#f97316' },
-  { name: 'Crypto Schemes', value: 20, color: '#eab308' },
-  { name: 'Urgency Tactics', value: 10, color: '#84cc16' },
-  { name: 'Salary Issues', value: 5, color: '#3b82f6' },
-]
+  { name: "Remote Scams", value: 35 },
+  { name: "Fake Companies", value: 25 },
+  { name: "Crypto Schemes", value: 20 },
+  { name: "Work-From-Home", value: 15 },
+  { name: "Others", value: 5 },
+];
 
-export function TopFraudCategories() {
+const COLORS = [
+  "hsl(187, 94%, 43%)",
+  "hsl(38, 92%, 50%)",
+  "hsl(0, 84%, 60%)",
+  "hsl(160, 84%, 39%)",
+  "hsl(215, 20%, 55%)",
+];
+
+const TopFraudCategories = () => {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-lg font-semibold">Top Fraud Categories</CardTitle>
-        <AlertOctagon className="h-5 w-5 text-orange-500" />
-      </CardHeader>
-      <CardContent className="pl-2 h-[220px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={data}
-              cx="50%"
-              cy="50%"
-              outerRadius={80}
-              dataKey="value"
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-            >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
-              ))}
-            </Pie>
-            <Tooltip />
-          </PieChart>
-        </ResponsiveContainer>
-      </CardContent>
-    </Card>
-  )
-}
+    <div className="gradient-card rounded-2xl border border-border/50 p-6">
+      <h3 className="text-lg font-bold mb-4 text-foreground">Top Fraud Categories</h3>
+      <ResponsiveContainer width="100%" height={250}>
+        <PieChart>
+          <Pie
+            data={data}
+            cx="50%"
+            cy="50%"
+            labelLine={false}
+            label={({ name, value }) => `${name} ${value}%`}
+            outerRadius={80}
+            fill="#8884d8"
+            dataKey="value"
+          >
+            {data.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            ))}
+          </Pie>
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "hsl(220, 25%, 11%)",
+              border: "1px solid hsl(220, 20%, 18%)",
+              borderRadius: "8px",
+            }}
+          />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
 
+export default TopFraudCategories;

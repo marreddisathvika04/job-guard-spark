@@ -1,9 +1,6 @@
-/* Existing styles preserved - assuming standard Tailwind/App.css structure based on shadcn setup */
+/* FraudGuard Application Styles */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* View Transition Animations */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -11,34 +8,83 @@
   animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* Add any additional custom styles for the upgraded features if needed */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.ticker {
-  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
-  overflow: hidden;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(100%);
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  100% {
-    transform: translateX(-100%);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-marquee {
-  animation: marquee 20s linear infinite;
-}
-
-@media (max-width: 768px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+}
+
+.gradient-card {
+  @apply bg-gradient-card;
+}
+
+.badge-red {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-destructive/15 text-destructive text-xs font-semibold;
+}
+
+.badge-green {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success text-xs font-semibold;
+}
+
+.badge-warning {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning/15 text-warning text-xs font-semibold;
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.4);
+}
+
+.gradient-glow {
+  background: radial-gradient(circle at center, hsl(var(--primary) / 0.15), transparent 70%);
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s infinite ease-in-out;
+}

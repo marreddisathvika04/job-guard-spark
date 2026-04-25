@@ -1,66 +1,96 @@
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { AlertTriangle, User, Calendar } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { MessageCircle, TrendingUp, Flag } from "lucide-react";
 
-const mockReports = [
+interface Report {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  upvotes: number;
+  reports: number;
+}
+
+const reports: Report[] = [
   {
     id: 1,
-    user: 'alex_dev87',
-    content: 'Multiple fake Amazon listings using @gmail.com emails. Salary $120k no interview.',
-    date: '2 hours ago',
-    votes: 12,
-    category: 'Fake Companies'
+    title: "Fake Amazon Recruiter",
+    category: "Impersonation",
+    description: "Account claiming to recruit for Amazon but uses personal Gmail. Asked for upfront payment.",
+    upvotes: 142,
+    reports: 37,
   },
   {
     id: 2,
-    user: 'jane_hrpro',
-    content: '"Immediate hire" red flag + crypto payment in remote sales job on Indeed.',
-    date: '4 hours ago',
-    votes: 8,
-    category: 'Urgency Tactics'
+    title: "Reshipping Scheme Detected",
+    category: "Package Reshipping",
+    description: "Job asks to receive packages and forward them. Classic reshipping scam pattern.",
+    upvotes: 89,
+    reports: 23,
   },
   {
     id: 3,
-    user: 'tech_recruiter',
-    content: 'New pattern: Work from home jobs promising $200/hr with no experience required.',
-    date: '1 day ago',
-    votes: 25,
-    category: 'Remote Scams'
-  }
-]
+    title: "Crypto Wallet Setup Trap",
+    category: "Cryptocurrency",
+    description: "Offers high pay for 'holding' crypto. Likely to steal wallet info or funds.",
+    upvotes: 156,
+    reports: 42,
+  },
+  {
+    id: 4,
+    title: "MLM Hidden as Job",
+    category: "Multi-Level Marketing",
+    description: "Job listing doesn't mention it's MLM until after application. Multiple red flags.",
+    upvotes: 203,
+    reports: 51,
+  },
+];
 
-export function CommunityReportsFeed() {
+const getCategoryColor = (category: string) => {
+  const colors: Record<string, string> = {
+    "Impersonation": "bg-destructive/20 text-destructive",
+    "Package Reshipping": "bg-warning/20 text-warning",
+    "Cryptocurrency": "bg-accent/20 text-accent",
+    "Multi-Level Marketing": "bg-primary/20 text-primary",
+  };
+  return colors[category] || "bg-muted/20 text-muted-foreground";
+};
+
+const CommunityReportsFeed = () => {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="h-5 w-5" />
-          Community Reports
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-0">
-        <ScrollArea className="h-64">
-          <div className="p-6 space-y-4">
-            {mockReports.map((report) => (
-              <div key={report.id} className="space-y-2 border-b pb-4 last:border-b-0">
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <User className="h-4 w-4" />
-                  <span>{report.user}</span>
-                  <Calendar className="h-4 w-4 ml-auto" />
-                  <span>{report.date}</span>
-                </div>
-                <p className="ml-8 text-sm">{report.content}</p>
-                <div className="flex items-center gap-2 ml-8">
-                  <Badge variant="secondary">{report.category}</Badge>
-                  <span className="text-xs text-gray-500">↑ {report.votes}</span>
-                </div>
+    <div className="gradient-card rounded-2xl border border-border/50 p-6">
+      <div className="flex items-center gap-2 mb-4">
+        <Flag className="w-5 h-5 text-primary" />
+        <h3 className="text-lg font-bold text-foreground">Community Reports</h3>
+      </div>
+      <div className="space-y-3 max-h-96 overflow-y-auto">
+        {reports.map((report) => (
+          <div
+            key={report.id}
+            className="p-4 rounded-lg bg-background/30 border border-border/30 hover:border-border/50 transition-all"
+          >
+            <div className="flex items-start justify-between gap-3 mb-2">
+              <div>
+                <p className="text-sm font-semibold text-foreground">{report.title}</p>
+                <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-medium ${getCategoryColor(report.category)}`}>
+                  {report.category}
+                </span>
               </div>
-            ))}
+            </div>
+            <p className="text-xs text-muted-foreground mb-3">{report.description}</p>
+            <div className="flex items-center gap-4 text-xs">
+              <div className="flex items-center gap-1 text-success">
+                <TrendingUp className="w-3.5 h-3.5" />
+                <span>{report.upvotes} helpful</span>
+              </div>
+              <div className="flex items-center gap-1 text-destructive">
+                <Flag className="w-3.5 h-3.5" />
+                <span>{report.reports} reports</span>
+              </div>
+            </div>
           </div>
-        </ScrollArea>
-      </CardContent>
-    </Card>
-  )
-}
+        ))}
+      </div>
+    </div>
+  );
+};
 
+export default CommunityReportsFeed;

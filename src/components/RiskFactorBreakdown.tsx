@@ -1,34 +1,34 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from '@/components/ui/chart'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ShieldAlert } from 'lucide-react'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
-const mockRiskFactors = [
-  { name: 'Vague Language', score: 25 },
-  { name: 'Salary Issues', score: 20 },
-  { name: 'Urgency Tactics', score: 15 },
-  { name: 'Crypto Payment', score: 30 },
-  { name: 'Personal Email', score: 10 },
-]
+const data = [
+  { name: "Vague Language", value: 78 },
+  { name: "Salary Issues", value: 65 },
+  { name: "Urgency Tactics", value: 72 },
+  { name: "Personal Email", value: 58 },
+  { name: "Crypto Requests", value: 45 },
+];
 
-export function RiskFactorBreakdown({ factors = mockRiskFactors }: { factors?: { name: string; score: number }[] }) {
+const RiskFactorBreakdown = () => {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-lg font-semibold">Risk Factor Breakdown</CardTitle>
-        <ShieldAlert className="h-5 w-5 text-red-500" />
-      </CardHeader>
-      <CardContent className="pl-2 h-[220px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={factors}>
-            <CartesianGrid vertical={false} strokeDasharray="3 3" />
-            <XAxis dataKey="name" axisLine={false} tickLine={false} />
-            <YAxis axisLine={false} tickLine={false} />
-            <Tooltip />
-            <Bar dataKey="score" fill="#ef4444" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </CardContent>
-    </Card>
-  )
-}
+    <div className="gradient-card rounded-2xl border border-border/50 p-6">
+      <h3 className="text-lg font-bold mb-4 text-foreground">Risk Factor Breakdown</h3>
+      <ResponsiveContainer width="100%" height={250}>
+        <BarChart data={data}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(220, 20%, 18%)" />
+          <XAxis dataKey="name" stroke="hsl(215, 20%, 55%)" style={{ fontSize: "12px" }} angle={-45} textAnchor="end" height={80} />
+          <YAxis stroke="hsl(215, 20%, 55%)" style={{ fontSize: "12px" }} />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "hsl(220, 25%, 11%)",
+              border: "1px solid hsl(220, 20%, 18%)",
+              borderRadius: "8px",
+            }}
+          />
+          <Bar dataKey="value" fill="hsl(0, 84%, 60%)" radius={[8, 8, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
 
+export default RiskFactorBreakdown;
