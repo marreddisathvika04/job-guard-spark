@@ -8,9 +8,19 @@ const FooterSection = () => {
           <Shield className="w-5 h-5 text-primary" />
           <span>FraudGuard</span>
         </div>
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} FraudGuard. Protecting job seekers with AI.
-        </p>
+        <div className="flex flex-col sm:flex-row items-center gap-6 text-xs text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} FraudGuard. Protecting job seekers with AI.
+          </p>
+          <a href="https://github.com/job-guard-spark-main" className="hover:text-foreground transition-colors" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a href="./README.md#for-lecturers--educational-use" className="hover:text-foreground transition-colors">
+            For Educators
+          </a>
+          <span>•</span>
+          <span>Built with ❤️ for job safety</span>
+        </div>
       </div>
     </footer>
   );

@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
@@ -18,11 +18,11 @@
     --primary: 187 94% 43%;
     --primary-foreground: 220 30% 7%;
 
-    --secondary: 220 25% 16%;
+    --secondary: 220 25% 12%;
     --secondary-foreground: 210 40% 90%;
 
-    --muted: 220 20% 14%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 220 20% 12%;
+    --muted-foreground: 215 20% 50%;
 
     --accent: 187 80% 35%;
     --accent-foreground: 220 30% 7%;
@@ -30,25 +30,25 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --success: 160 84% 39%;
+    --success: 160 84% 45%;
     --success-foreground: 220 30% 7%;
 
-    --warning: 38 92% 50%;
+    --warning: 38 92% 55%;
     --warning-foreground: 220 30% 7%;
 
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
+    --border: 220 20% 16%;
+    --input: 220 20% 16%;
     --ring: 187 94% 43%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(187 94% 43%), hsl(200 90% 50%));
-    --gradient-card: linear-gradient(145deg, hsl(220 25% 13%), hsl(220 25% 9%));
-    --gradient-glow: radial-gradient(ellipse at center, hsl(187 94% 43% / 0.15), transparent 70%);
-    --shadow-glow: 0 0 40px hsl(187 94% 43% / 0.2);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
+    --gradient-primary: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    --gradient-card: linear-gradient(145deg, rgba(30, 35, 45, 0.4), rgba(15, 20, 25, 0.6));
+    --gradient-glow: radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.15), transparent 80%);
+    --shadow-glow: 0 0 30px rgba(79, 172, 254, 0.25);
+    --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
 
-    --sidebar-background: 220 25% 9%;
+    --sidebar-background: 220 30% 5%;
     --sidebar-foreground: 210 40% 90%;
     --sidebar-primary: 187 94% 43%;
     --sidebar-primary-foreground: 220 30% 7%;
@@ -61,12 +61,15 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border selection:bg-primary/20 selection:text-primary;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(187, 94%, 43%, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(220, 30%, 7%, 1) 0px, transparent 50%);
   }
 }
 
@@ -76,6 +79,8 @@
   }
   .gradient-card {
     background: var(--gradient-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
   .gradient-glow {
     background: var(--gradient-glow);
@@ -91,6 +96,9 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  .glass {
+    @apply bg-background/40 backdrop-blur-md border border-white/5;
   }
 }
 
@@ -109,7 +117,41 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
-  animation-duration: 0.25s;
-  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.badge-red {
+  @apply inline-flex items-center rounded-full border border-destructive/30 bg-destructive/10 px-2.5 py-0.5 text-xs font-semibold text-destructive transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+.badge-green {
+  @apply inline-flex items-center rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-xs font-semibold text-success transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
 }

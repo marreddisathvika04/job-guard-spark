@@ -4,36 +4,47 @@ import TopFraudCategories from "./TopFraudCategories";
 import RiskFactorBreakdown from "./RiskFactorBreakdown";
 import RecentChecksPanel from "./RecentChecksPanel";
 import CommunityReportsFeed from "./CommunityReportsFeed";
+import HeatmapChart from "./HeatmapChart";
 
 const DashboardSection = () => {
   return (
-    <section className="py-24 relative">
-      <div className="container relative z-10">
+    <section className="py-12 relative animate-in fade-in duration-700">
+      <div className="container relative z-10 max-w-7xl">
         <div className="text-center mb-12 space-y-4">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Live <span className="text-gradient">Fraud Intelligence</span> Dashboard
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Real-time insights into job market threats, fraud trends, and community reports.
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+            Live <span className="text-gradient">Intelligence</span> Dashboard
+          </h1>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+            Real-time insights into global job market threats, fraud trends, and community-reported risks.
           </p>
         </div>
 
         {/* Live Ticker Alert */}
-        <div className="mb-8">
+        <div className="mb-8 hover:scale-[1.01] transition-transform duration-300">
           <LiveTicker />
         </div>
 
-        {/* Charts Grid */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-8">
-          <FraudTrendChart />
-          <TopFraudCategories />
+        {/* Upper Charts Grid */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          <div className="lg:col-span-2">
+            <FraudTrendChart />
+          </div>
+          <div>
+            <HeatmapChart />
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          <RiskFactorBreakdown />
+        {/* Lower Grid */}
+        <div className="grid lg:grid-cols-3 gap-8">
           <div className="space-y-8">
-            <RecentChecksPanel />
-            <CommunityReportsFeed />
+            <TopFraudCategories />
+            <RiskFactorBreakdown />
+          </div>
+          <div className="lg:col-span-2 space-y-8">
+             <div className="grid md:grid-cols-2 gap-8 h-full">
+                <RecentChecksPanel />
+                <CommunityReportsFeed />
+             </div>
           </div>
         </div>
       </div>
